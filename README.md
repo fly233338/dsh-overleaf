@@ -39,7 +39,11 @@ The npm installation command becomes available after this package is published.
 
 ## Configure
 
-The plugin stores `dsh-overleaf.config.json` under `$DSH_HOME/dsh-overleaf/`. If `DSH_HOME` is not set, it uses `~/.dsh/dsh-overleaf/`. The directory and file are created on startup when missing. Fill in one shared token and one project ID per line:
+In DSH Web 0.2.x, open **Plugins → Installed → dsh-overleaf**. Enter one project ID per line and a shared Overleaf Git token, then choose **Save changes**. **Restart DSH** to apply the saved configuration. Until then the running MCP server uses its previous settings.
+
+The page shows whether a token is saved. Leave the password field blank to keep it, enter a new token to replace it, or select **Remove the saved token** and save. Removing the token keeps the project IDs for later. After a restart, MCP lists projects only when a token is configured.
+
+You can also edit the file directly, including on older hosts without the plugin configuration page. The plugin creates `$DSH_HOME/dsh-overleaf/dsh-overleaf.config.json` on first use. The default location is `~/.dsh/dsh-overleaf/dsh-overleaf.config.json`.
 
 ```json
 {
@@ -53,7 +57,7 @@ The plugin stores `dsh-overleaf.config.json` under `$DSH_HOME/dsh-overleaf/`. If
 
 Get project IDs from the `<id>` in the Overleaf project URL. Create the Git token under [Overleaf Account Settings → Git Integration](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/git/git-integration-authentication-tokens).
 
-Restart DSH after editing the file. The plugin reads it once at startup and generates the internal `.dsh-overleaf.projects.json` OverleafMCP project configuration in the same directory. Do not edit the generated file.
+Restart DSH after editing the file. At startup the plugin generates the internal `.dsh-overleaf.projects.json` OverleafMCP configuration in the same directory. Keep manual edits in `dsh-overleaf.config.json`.
 
 The plugin does not read `.env` and does not require Overleaf environment variables.
 
