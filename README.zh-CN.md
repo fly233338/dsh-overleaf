@@ -39,7 +39,11 @@ pnpm dsh web
 
 ## 配置
 
-插件将 `dsh-overleaf.config.json` 保存在 `$DSH_HOME/dsh-overleaf/` 中。如果未设置 `DSH_HOME`，则使用 `~/.dsh/dsh-overleaf/`。目录和文件不存在时会在启动时创建。每行填写一个项目 ID，并使用同一个 token：
+在 DSH Web 0.2.x 中打开 **插件 → 已安装 → dsh-overleaf**。每行填写一个项目 ID，输入这些项目共用的 Overleaf Git 令牌，然后点击**保存更改**。**重启 DSH** 后配置生效，在此之前 MCP 服务继续使用原来的配置。
+
+页面会显示是否已保存令牌。密码框留空即可保留原令牌，输入新值可以替换令牌，勾选**移除已保存的令牌**并保存即可清除。移除令牌后项目 ID 会保留，重启时只有已配置令牌的项目才会出现在 MCP 的项目列表中。
+
+也可以直接编辑配置文件，旧版宿主没有插件配置页时可使用这种方式。插件首次使用时会创建 `$DSH_HOME/dsh-overleaf/dsh-overleaf.config.json`，默认路径为 `~/.dsh/dsh-overleaf/dsh-overleaf.config.json`。
 
 ```json
 {
@@ -53,7 +57,7 @@ pnpm dsh web
 
 项目 ID 可以从 Overleaf 项目 URL 中的 `<id>` 获取。请在 [Overleaf Account Settings → Git Integration](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/git/git-integration-authentication-tokens) 中创建 Git token。
 
-编辑配置文件后重启 DSH。插件只在启动时读取配置，并在同一目录生成 OverleafMCP 的内部配置文件 `.dsh-overleaf.projects.json`。不要编辑生成的文件。
+编辑配置文件后重启 DSH。插件会在启动时于同一目录生成 OverleafMCP 的内部配置文件 `.dsh-overleaf.projects.json`。手动编辑时请使用 `dsh-overleaf.config.json`。
 
 插件不读取 `.env`，也不要求设置 Overleaf 环境变量。
 
