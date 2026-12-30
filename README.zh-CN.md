@@ -10,6 +10,8 @@
 
 支持浏览和读取多个 Overleaf 项目中的文件、检查文档章节和章节内容、通过 Git 将文件或章节写回 Overleaf，并使用 DSH 宿主提供的 MCP Client。**根据我的体验，尤其适用于以下场景：理解整个 LaTeX 项目、自动修复 LaTeX 编译错误、全文统一术语/符号。**
 
+设置页 **设置 → 通用** 中的一行可以在不重启 DSH 的情况下重新读取 `dsh-overleaf.config.json` 并重启 Overleaf MCP 服务进程。
+
 ## 要求
 
 - DSH `0.1.0-rc.5` 或 `0.2.x`（已针对 `0.2.0-rc.2` 验证）。
@@ -53,7 +55,7 @@ pnpm dsh web
 
 项目 ID 可以从 Overleaf 项目 URL 中的 `<id>` 获取。请在 [Overleaf Account Settings → Git Integration](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/git/git-integration-authentication-tokens) 中创建 Git token。
 
-编辑配置文件后重启 DSH。插件只在启动时读取配置，并在同一目录生成 OverleafMCP 的内部配置文件 `.dsh-overleaf.projects.json`。不要编辑生成的文件。
+编辑配置文件后，重启 DSH，或在 **设置 → 通用** 中点击 **重新读取配置**。插件在启动时和点击该按钮时读取配置，并在同一目录生成 OverleafMCP 的内部配置文件 `.dsh-overleaf.projects.json`。不要编辑生成的文件。
 
 插件不读取 `.env`，也不要求设置 Overleaf 环境变量。
 
