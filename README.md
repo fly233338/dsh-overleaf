@@ -10,6 +10,8 @@ Connect multiple Overleaf projects to [DeepSeek Harness (DSH)](https://github.co
 
 Browse and read files from multiple Overleaf projects, inspect document sections and section content, write files or sections back to Overleaf through Git, and use the DSH MCP Client provided by the host. **Based on my experience, it is especially useful in the following scenarios: understanding an entire LaTeX project, automatically fixing LaTeX compilation errors, and unifying terminology and symbols throughout the document.**
 
+The settings row under **Settings → General** can reread `dsh-overleaf.config.json` and restart the Overleaf MCP server without restarting DSH.
+
 ## Requirements
 
 - DSH `0.1.0-rc.5` or `0.2.x` (verified against `0.2.0-rc.2`).
@@ -53,7 +55,7 @@ The plugin stores `dsh-overleaf.config.json` under `$DSH_HOME/dsh-overleaf/`. If
 
 Get project IDs from the `<id>` in the Overleaf project URL. Create the Git token under [Overleaf Account Settings → Git Integration](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/git/git-integration-authentication-tokens).
 
-Restart DSH after editing the file. The plugin reads it once at startup and generates the internal `.dsh-overleaf.projects.json` OverleafMCP project configuration in the same directory. Do not edit the generated file.
+After editing the file, either restart DSH or press **Reload configuration** in **Settings → General**. The plugin reads the file at startup and when that button is pressed, and generates the internal `.dsh-overleaf.projects.json` OverleafMCP project configuration in the same directory. Do not edit the generated file.
 
 The plugin does not read `.env` and does not require Overleaf environment variables.
 
